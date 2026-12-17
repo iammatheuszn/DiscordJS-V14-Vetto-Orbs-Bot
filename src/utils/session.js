@@ -62,8 +62,7 @@ function active(userId) {
 
   if (!id || !list.some((account) => account.id === id)) id = list[0].id;
   if (state.accountId !== id) resetAccount(state, id);
-
-  settings.setActive(userId, id);
+  if (settings.active(userId) !== id) settings.setActive(userId, id);
 
   const account = list.find((item) => item.id === id);
   const token = accounts.getToken(userId, id);

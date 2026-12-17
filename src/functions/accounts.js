@@ -326,6 +326,8 @@ async function confirmRemove(interaction, id) {
 
   if (!account) return open(interaction);
 
+  const activeId = settings.active(interaction.user.id);
+
   quests.stop(account.id);
   accounts.remove(interaction.user.id, account.id);
 
@@ -337,8 +339,10 @@ async function confirmRemove(interaction, id) {
     return open(interaction);
   }
 
-  settings.setActive(interaction.user.id, remaining[0].id);
-  session.resetAccount(state, remaining[0].id);
+  const next = remaining.find((item) => item.id === activeId) ?? remaining[0];
+
+  settings.setActive(interaction.user.id, next.id);
+  session.resetAccount(state, next.id);
 
   await session.update(interaction, state, connectPayload(interaction.user.id), () => connectPayload(interaction.user.id), {
     screen: 'accounts',

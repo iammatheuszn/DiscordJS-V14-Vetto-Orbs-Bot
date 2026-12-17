@@ -493,7 +493,7 @@ function historyPayload(userId) {
   const hours = Math.floor(stats.seconds / 3600);
   const minutes = Math.floor((stats.seconds % 3600) / 60);
   const lines = [
-    `${v2.e('checkverde')} ${stats.completed} concluídas · ${v2.e('wrong')} ${stats.failed} falhas · ${v2.e('chart')} ${total} no total`,
+    `${v2.e('checkverde')} ${stats.completed} ${stats.completed === 1 ? 'concluída' : 'concluídas'} · ${v2.e('wrong')} ${stats.failed} ${stats.failed === 1 ? 'falha' : 'falhas'} · ${v2.e('chart')} ${total} no total`,
     `${v2.e('coin')} ${number(stats.orbs)} Orbs ganhos · ${v2.e('time')} ${hours}h ${minutes}min farmando`,
     '',
   ];

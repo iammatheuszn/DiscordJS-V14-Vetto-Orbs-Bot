@@ -254,7 +254,7 @@ async function startFarm(interaction, { restart = false } = {}) {
         ].filter(Boolean).join('\n'));
         if (state.stoppingUntil > Date.now()) return;
         session.stopTicker(state);
-        state.message?.edit(finalPayload(userId)).catch(() => {});
+        finalPayload(userId).then((payload) => state.message?.edit(payload)).catch(() => {});
       },
     });
 
@@ -355,7 +355,7 @@ function runningPayload(userId) {
   const active = run.activeQuests.slice(0, 8);
 
   if (active.length) {
-    lines.push('', `${v2.e('fire')} **${run.activeQuests.length} missões ativas agora**`);
+    lines.push('', `${v2.e('fire')} **${run.activeQuests.length} ${run.activeQuests.length === 1 ? 'missão ativa' : 'missões ativas'} agora**`);
     for (const quest of active) {
       const value = Math.min(quest.progress, quest.target);
       const pct = percent(value, quest.target);
@@ -402,7 +402,7 @@ async function finalPayload(userId) {
 
   if (!run) return noAccountPayload();
 
-  const profile = await session.profile(state, () => profileStore.profile(current.token), true);
+  const profile = (await session.profile(state, () => profileStore.profile(current.token), true)) ?? state.profile;
   const elapsed = Math.max(0, Math.floor(((run.finishedAt ?? Date.now()) - run.startedAt) / 1000));
   const results = run.results.slice(-14);
   const lines = [
@@ -459,9 +459,15 @@ async function openRunning(interaction) {
 
   if (!run) return openDashboard(interaction);
 
+  if (!run.active) {
+    state.final = run;
+
+    return session.update(interaction, state, await finalPayload(userId), null, { screen: 'final' });
+  }
+
   return session.update(interaction, state, runningPayload(userId), () => runningPayload(userId), {
-    live: Boolean(run.active) || state.stoppingUntil > Date.now(),
-    screen: run.active ? 'running' : 'final',
+    live: true,
+    screen: 'running',
   });
 }
 
