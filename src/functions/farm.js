@@ -153,6 +153,8 @@ async function openDashboard(interaction) {
   const renderer = () => dashboardPayload(userId);
 
   if (interaction.message?.flags?.has(64)) {
+    if (!interaction.deferred && !interaction.replied) await interaction.deferUpdate();
+
     return session.update(interaction, state, await renderer(), renderer, { live, screen: 'dashboard' });
   }
 
@@ -296,6 +298,8 @@ async function stopFarm(interaction) {
   const run = quests.status(current.account.id);
 
   if (!run?.active) {
+    if (!interaction.deferred && !interaction.replied) await interaction.deferUpdate();
+
     return session.update(interaction, state, await finalPayload(userId), null, { screen: 'final' });
   }
 
@@ -458,6 +462,8 @@ async function openRunning(interaction) {
   if (!run.active) {
     state.final = run;
 
+    if (!interaction.deferred && !interaction.replied) await interaction.deferUpdate();
+
     return session.update(interaction, state, await finalPayload(userId), null, { screen: 'final' });
   }
 
@@ -475,6 +481,8 @@ async function refreshFinal(interaction) {
   if (!current) return session.update(interaction, state, noAccountPayload(), null, { screen: 'noaccount' });
 
   state.final = quests.status(current.account.id) ?? state.final;
+
+  if (!interaction.deferred && !interaction.replied) await interaction.deferUpdate();
 
   return session.update(interaction, state, await finalPayload(userId), null, { screen: 'final' });
 }
