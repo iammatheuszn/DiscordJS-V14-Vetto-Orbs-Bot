@@ -1,0 +1,6 @@
+node_modules/
+config.json
+src/db/*.json
+src/db/*.key
+logs/
+Novo Documento de Texto.txt

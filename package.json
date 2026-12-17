@@ -1,0 +1,20 @@
+{
+  "name": "autoquest-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Auto Quest em Components V2",
+  "main": "index.js",
+  "type": "commonjs",
+  "engines": {
+    "node": ">=22.4.0"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "check": "node --check index.js",
+    "emojis": "node src/utils/add-emojis.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.28.1"
+  }
+}
