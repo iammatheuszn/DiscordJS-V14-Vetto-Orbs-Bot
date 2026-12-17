@@ -147,10 +147,11 @@ function chooserPayload(userId) {
   const games = list.filter((quest) => quest.kind === 'game').length;
   const parallel = running ? run.parallel : state.parallel;
   const actual = Math.max(1, Math.min(list.length || 1, parallel));
-  const totalLabel = running ? `${run.total} de ${run.total}` : `${selected.length} de ${open.length}`;
+  const totalLabel = running ? `${run.total}` : `${selected.length}`;
+  const totalCount = running ? run.total : open.length;
 
   const lines = [
-    `${v2.e('sparkles')} **Seleção atual:** ${running ? (run.selectionLabel ?? label(state)) : label(state)} — **${totalLabel}**`,
+    `${v2.e('sparkles')} **Seleção atual:** ${running ? (run.selectionLabel ?? label(state)) : label(state)} — **${totalLabel}** de ${totalCount}`,
     `${v2.e('play')} **Vídeos:** ${videos} · ${v2.e('controller')} **Jogos:** ${games}`,
     `${v2.e('coin')} **Potencial:** ${number(list.reduce((sum, quest) => sum + (Number(quest.orbs) || 0), 0))} Orbs · ${v2.e('time')} **Tempo estimado:** ${longDuration(estimate(state, list, parallel))}`,
     `${v2.e('fire')} **Em paralelo:** ${actual} missão(ões) ao mesmo tempo (limite escolhido: ${parallel}x)`,

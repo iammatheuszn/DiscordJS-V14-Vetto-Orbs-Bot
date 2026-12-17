@@ -47,6 +47,8 @@ function resetAccount(state, accountId) {
   state.profileAt = 0;
   state.final = null;
   state.fetching = false;
+  state.cancelStart = false;
+  state.stoppingUntil = 0;
 }
 
 function active(userId) {
