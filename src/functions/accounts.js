@@ -349,23 +349,13 @@ async function confirmRemove(interaction, id) {
   });
 }
 
-async function stateOf(interaction) {
-  const state = session.view(interaction.user.id);
-  const current = session.active(interaction.user.id);
-
-  return { state, current };
-}
-
 module.exports = {
   MODAL,
   confirmRemove,
-  connectPayload,
-  successPayload,
   open,
   openRemove,
   pick,
   pickRemove,
   modal,
-  stateOf,
   submit,
 };

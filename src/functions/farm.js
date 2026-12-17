@@ -26,10 +26,6 @@ function clock(seconds) {
   return `${minutes}:${String(rest).padStart(2, '0')}`;
 }
 
-function ago(seconds) {
-  return clock(seconds);
-}
-
 function bar(value, total, size = 20) {
   const ratio = total > 0 ? Math.max(0, Math.min(1, Number(value) / Number(total))) : 0;
   const full = Math.round(ratio * size);
