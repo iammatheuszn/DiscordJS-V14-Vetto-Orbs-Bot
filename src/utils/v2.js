@@ -74,7 +74,7 @@ function banner() {
   const gallery = new MediaGalleryBuilder().addItems(
     new MediaGalleryItemBuilder()
       .setURL('attachment://quest_banner.webp')
-      .setDescription('Banner do Auto Quest'),
+      .setDescription('Banner do Vetto Auto Quest'),
   );
 
   return { gallery, attachment };

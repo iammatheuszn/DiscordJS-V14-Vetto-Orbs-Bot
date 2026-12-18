@@ -17,7 +17,7 @@ const value = (input, fallback = '') => String(input ?? fallback).trim();
 const config = {
   token: value(data.token),
   ownerId: value(data.ownerId),
-  botName: value(data.botName) || 'Clonar th quente',
+  botName: value(data.botName) || 'Vetto Auto Quest',
   guildId: value(data.guildId) || null,
 };
 

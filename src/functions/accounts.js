@@ -66,7 +66,7 @@ function connectPayload(userId) {
     .setAccentColor(v2.ACCENT.blue)
     .addTextDisplayComponents(
       v2.text(`# ${v2.e('user')} Conecte sua conta`),
-      v2.text('Para começar, adicione a conta que deseja usar no **Clonar th quente**.'),
+      v2.text('Para começar, adicione a conta que deseja usar no **Vetto Auto Quest**.'),
     )
     .addSeparatorComponents(v2.divider())
     .addTextDisplayComponents(v2.text([

@@ -6,7 +6,7 @@ const panel = require('../functions/panel');
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('quest')
-    .setDescription('Envia o painel do Auto Quest.')
+    .setDescription('Envia o painel do Vetto Auto Quest.')
     .setContexts(InteractionContextType.Guild),
   execute: panel.executeQuest,
 };

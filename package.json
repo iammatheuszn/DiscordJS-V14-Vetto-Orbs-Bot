@@ -1,8 +1,8 @@
 {
-  "name": "autoquest-bot",
+  "name": "vetto-auto-quest",
   "version": "1.0.0",
   "private": true,
-  "description": "Auto Quest em Components V2",
+  "description": "Vetto Auto Quest — farm de missões em Components V2",
   "main": "index.js",
   "type": "commonjs",
   "engines": {
