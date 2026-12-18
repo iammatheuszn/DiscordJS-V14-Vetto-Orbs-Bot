@@ -3,6 +3,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { Client, GatewayIntentBits } = require('discord.js');
+const banner = require('./src/utils/banner');
 
 let data = {};
 
@@ -20,6 +21,8 @@ const config = {
   botName: value(data.botName) || 'Vetto Auto Quest',
   guildId: value(data.guildId) || null,
 };
+
+banner.show(config.botName);
 
 const errors = [];
 
